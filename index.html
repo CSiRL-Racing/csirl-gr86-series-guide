@@ -2,22 +2,463 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CSiRL GR86 Cup — Series Guide</title>
-<meta http-equiv="refresh" content="0; url=csirl-gr86-series-guide.pdf">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSiRL GR86 Cup Series Guide — Overtake Tuesdays</title>
+<meta name="description" content="The CSiRL GR86 Cup Series Guide: Overtake Tuesdays format, Season 6 calendar, and the CSiRL Points System. Annex to the league-wide CSiRL Sporting Code.">
 <style>
-  body { background:#0a0a0f; color:#e8e8e8; font-family: Arial, Helvetica, sans-serif; display:flex; align-items:center; justify-content:center; min-height:100vh; margin:0; }
-  .card { text-align:center; padding:2rem; }
-  h1 { font-style:italic; letter-spacing:.02em; }
-  .accent { color:#ccff00; }
-  a { color:#ccff00; font-weight:bold; }
+
+:root{
+  --bg:#000d1d; --navy:#00142a; --panel:#0a2440; --panel2:#0d2a4a;
+  --line:#123a5f; --blue:#00539B; --acid:#ccff00; --red:#e60012;
+  --ink:#eef3f8; --muted:#9db8d2; --steel:#7d94ad; --teal:#2ea18d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(160deg,var(--navy) 0%,var(--bg) 55%);color:var(--ink);
+  font-family:'Barlow Condensed',Arial,sans-serif;font-weight:600;font-size:19px;line-height:1.45;overflow-x:hidden}
+a{color:var(--acid);text-decoration:none}
+a:hover{text-decoration:underline}
+::selection{background:var(--acid);color:var(--navy)}
+
+/* ---------- header ---------- */
+.slashbar{height:14px;background:linear-gradient(90deg,var(--blue) 0 18%,var(--acid) 18% 46%,transparent 46%)}
+header.hero{max-width:1440px;margin:0 auto;padding:34px 28px 8px;position:relative}
+.kicker{font-size:15px;letter-spacing:.42em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.logo{width:300px;max-width:70vw;display:block}
+.draftchip{background:var(--acid);color:var(--navy);font-family:'Anton',sans-serif;font-size:20px;
+  letter-spacing:.1em;padding:10px 22px 8px;transform:skewX(-12deg);white-space:nowrap;margin-top:6px}
+.draftchip span{display:inline-block;transform:skewX(12deg)}
+h1{font-family:'Anton',sans-serif;font-size:clamp(52px,8vw,104px);line-height:1;letter-spacing:.03em;
+  text-transform:uppercase;margin-top:22px}
+h1 em{font-style:normal;color:var(--acid)}
+.hero-sub{font-family:'Anton',sans-serif;font-size:clamp(22px,3.4vw,36px);letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);margin-top:8px}
+.hero-sub em{font-style:normal;color:var(--ink)}
+.hero-meta{margin-top:16px;color:var(--muted);font-size:18px;letter-spacing:.04em;max-width:980px}
+.hero-meta b{color:var(--ink)}
+.quick{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 6px}
+.quick a{background:var(--panel);border:1px solid var(--line);border-bottom:4px solid var(--blue);
+  color:var(--ink);font-weight:700;font-size:18px;letter-spacing:.08em;text-transform:uppercase;
+  padding:10px 18px 8px;transform:skewX(-10deg)}
+.quick a span{display:inline-block;transform:skewX(10deg)}
+.quick a:hover{border-bottom-color:var(--acid);text-decoration:none}
+.quick a.hot{background:var(--acid);color:var(--navy);border-color:var(--acid)}
+
+/* ---------- toolbar ---------- */
+.toolbar{position:sticky;top:0;z-index:50;background:rgba(0,13,29,.94);border-bottom:1px solid var(--line);
+  backdrop-filter:blur(4px)}
+.toolbar-in{max-width:1440px;margin:0 auto;padding:10px 28px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.searchwrap{flex:1 1 280px;display:flex;align-items:center;gap:10px;background:var(--panel);
+  border:1px solid var(--line);padding:8px 14px}
+.searchwrap label{font-family:'Anton',sans-serif;letter-spacing:.12em;color:var(--acid);font-size:16px}
+#search{flex:1;background:transparent;border:none;outline:none;color:var(--ink);
+  font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:19px;min-width:0}
+#search::placeholder{color:var(--steel)}
+#searchCount{color:var(--muted);font-size:16px;white-space:nowrap}
+.tbtn{background:var(--panel);border:1px solid var(--line);color:var(--ink);cursor:pointer;
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px;letter-spacing:.08em;
+  text-transform:uppercase;padding:9px 16px 7px}
+.tbtn:hover{border-color:var(--acid);color:var(--acid)}
+
+/* ---------- layout ---------- */
+.layout{max-width:1440px;margin:0 auto;padding:26px 28px 60px;display:grid;
+  grid-template-columns:300px minmax(0,1fr);gap:36px;align-items:start}
+.layout>main,.layout>nav{min-width:0}
+article.code,.tool{min-width:0}
+nav.toc{position:sticky;top:74px;background:rgba(10,36,64,.55);border:1px solid var(--line);padding:20px 20px 14px}
+nav.toc h2{font-family:'Anton',sans-serif;font-size:22px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--acid);margin-bottom:12px}
+nav.toc ol{list-style:none}
+nav.toc li{margin-bottom:2px}
+nav.toc a{display:block;color:var(--muted);font-size:18px;font-weight:700;letter-spacing:.03em;
+  padding:6px 10px;border-left:4px solid transparent;line-height:1.25}
+nav.toc a .n{color:var(--steel);font-family:'Anton',sans-serif;font-size:15px;margin-right:8px}
+nav.toc a:hover{color:var(--ink);text-decoration:none}
+nav.toc a.active{color:var(--ink);border-left-color:var(--acid);background:var(--panel2)}
+nav.toc a.dim{opacity:.3}
+.toc-note{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);color:var(--steel);font-size:16px;line-height:1.35}
+
+/* ---------- articles ---------- */
+article.code{background:rgba(10,36,64,.45);border:1px solid var(--line);margin-bottom:26px;scroll-margin-top:84px}
+.art-head{width:100%;display:flex;align-items:center;gap:18px;background:none;border:none;cursor:pointer;
+  text-align:left;padding:22px 28px 18px;color:var(--ink);font-family:inherit}
+.art-num{font-family:'Anton',sans-serif;font-size:44px;color:var(--acid);line-height:1;min-width:64px}
+.art-title{font-family:'Anton',sans-serif;font-size:clamp(26px,3.6vw,40px);letter-spacing:.04em;
+  text-transform:uppercase;line-height:1.05;flex:1}
+.art-chev{font-family:'Anton',sans-serif;font-size:26px;color:var(--steel);transition:transform .2s}
+article.code.closed .art-chev{transform:rotate(-90deg)}
+article.code.closed .art-body{display:none}
+.art-body{padding:2px 28px 26px;border-top:1px solid var(--line)}
+.art-body h3{font-family:'Anton',sans-serif;font-size:24px;letter-spacing:.06em;text-transform:uppercase;
+  margin:26px 0 8px;color:var(--ink)}
+.art-body h3 .sn{color:var(--acid);margin-right:10px}
+.art-body p{margin:8px 0;max-width:92ch}
+.art-body ul,.art-body ol{margin:8px 0 8px 24px;max-width:92ch}
+.art-body li{margin:4px 0}
+.art-body b,.art-body strong{color:#fff}
+.rule{border-left:6px solid var(--acid);background:var(--panel2);padding:14px 18px;margin:16px 0;max-width:92ch}
+.rule.red{border-left-color:var(--red)}
+.rule.blue{border-left-color:var(--blue)}
+.rule .rt{font-family:'Anton',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--acid);
+  font-size:16px;display:block;margin-bottom:4px}
+.rule.red .rt{color:#ff5b66}
+.tblwrap{overflow-x:auto;margin:14px 0;max-width:100%}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th{font-family:'Anton',sans-serif;font-weight:400;letter-spacing:.1em;text-transform:uppercase;font-size:16px;
+  text-align:left;color:var(--navy);background:var(--acid);padding:9px 14px 7px}
+td{background:var(--panel);border:1px solid var(--line);padding:9px 14px;vertical-align:top}
+tr td:first-child{font-weight:700;color:#fff}
+.tier-warn{color:var(--muted)} .tier-minor{color:var(--teal)} .tier-major{color:#ffb02e} .tier-severe{color:#ff5b66}
+mark{background:var(--acid);color:var(--navy);padding:0 2px}
+.noresult{display:none;border:1px dashed var(--line);padding:22px;text-align:center;color:var(--muted);
+  font-size:20px;margin-bottom:26px}
+
+/* ---------- tools ---------- */
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-bottom:26px}
+.tool{background:rgba(10,36,64,.45);border:1px solid var(--line);padding:22px 26px 24px;scroll-margin-top:84px}
+.tool h2{font-family:'Anton',sans-serif;font-size:30px;letter-spacing:.05em;text-transform:uppercase}
+.tool h2 em{font-style:normal;color:var(--acid)}
+.tool .sub{color:var(--muted);margin:6px 0 16px}
+.tool label{display:block;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:15px;
+  color:var(--muted);margin:14px 0 6px}
+.tool select,.tool input[type=number]{width:100%;background:var(--panel);border:1px solid var(--line);
+  color:var(--ink);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;padding:10px 14px;outline:none}
+.tool select:focus,.tool input:focus{border-color:var(--acid)}
+.lookup-out{margin-top:18px;background:var(--panel2);border-left:6px solid var(--acid);padding:16px 18px}
+.lookup-out .big{font-family:'Anton',sans-serif;font-size:34px;letter-spacing:.04em;text-transform:uppercase;line-height:1.1}
+.lookup-out .pts{font-family:'Anton',sans-serif;font-size:22px;color:var(--acid);letter-spacing:.08em;margin:4px 0}
+.lookup-out p{margin:6px 0}
+.calc-out{margin-top:18px}
+.calc-out table{min-width:0}
+.calc-note{color:var(--muted);font-size:17px;margin-top:10px}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);max-width:1440px;margin:0 auto;padding:26px 28px 44px;color:var(--muted)}
+footer .fbig{font-family:'Anton',sans-serif;font-size:26px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+footer .fbig em{font-style:normal;color:var(--acid)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1020px){
+  .layout{grid-template-columns:1fr;gap:22px}
+  nav.toc{position:static}
+  nav.toc ol{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  .tools{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  body{font-size:18px}
+  header.hero,.toolbar-in,.layout,footer{padding-left:16px;padding-right:16px}
+  nav.toc ol{grid-template-columns:1fr}
+  .art-head{padding:18px 18px 14px;gap:12px}
+  .art-num{font-size:34px;min-width:46px}
+  .art-body{padding:2px 18px 20px}
+  .tool{padding:18px}
+  table{min-width:460px}
+  .calc-out table{min-width:0}
+  .draftchip{font-size:17px}
+}
+
+/* ---------- print ---------- */
+@media print{
+  body{background:#fff;color:#111;font-size:12pt}
+  .toolbar,nav.toc,.quick,.draftchip,.art-chev,.tools .sub{display:none!important}
+  .layout{display:block;padding:0}
+  article.code,.tool{border:1px solid #999;background:#fff;break-inside:avoid-page}
+  article.code.closed .art-body{display:block}
+  h1,.art-title,.art-body h3,.tool h2{color:#111}
+  h1 em,.art-num,.tool h2 em{color:#00539B}
+  .hero-sub,.hero-meta,.kicker{color:#444}
+  td{background:#fff;border-color:#bbb;color:#111}
+  th{background:#ddd;color:#111}
+  .rule,.lookup-out{background:#f2f2f2}
+  a{color:#00539B}
+}
+
+/* ---------- guide additions (same shell) ---------- */
+.art-body h2{font-family:'Anton',sans-serif;font-size:30px;letter-spacing:.05em;text-transform:uppercase;margin:26px 0 8px;color:var(--ink)}
+.art-body blockquote{border-left:6px solid var(--acid);background:var(--panel2);padding:14px 18px;margin:16px 0;max-width:92ch}
+.heroimg{width:100%;max-height:420px;object-fit:cover;display:block;border:1px solid var(--line);margin:14px 0}
+.artimg{width:100%;max-height:360px;object-fit:cover;display:block;border:1px solid var(--line);margin:14px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.box{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--blue);padding:16px 18px}
+.box.red{border-top-color:var(--red)}
+.box h3{margin-top:0}
+.tag{display:inline-block;background:var(--blue);color:#fff;font-family:'Anton',sans-serif;font-size:14px;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px 2px;margin-bottom:8px}
+.tag.green{background:var(--teal);color:var(--navy)}
+td .tag{margin-bottom:0}
+tr.off td{color:var(--steel)}
+.small{color:var(--muted);font-size:16px}
+.qrimg{width:150px;height:150px;background:#fff;padding:8px}
+.seriesmark{width:340px;max-width:80vw;display:block;margin-top:14px}
+@media (max-width:700px){.grid2{grid-template-columns:1fr}}
+@media print{.heroimg,.artimg{max-height:none}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-  <div class="card">
-    <h1>CSiRL <span class="accent">GR86 CUP</span></h1>
-    <p>Series Guide + Sporting Code — Season 6</p>
-    <p>Opening the guide… if it doesn't load, <a href="csirl-gr86-series-guide.pdf">tap here for the PDF</a>.</p>
+<div class="slashbar"></div>
+<header class="hero">
+  <div class="hero-top">
+    <div>
+      <div class="kicker">Championship Sportscar iRacing League</div>
+      <img class="logo" src="assets/csirl-logo-color.png" alt="CSiRL">
+    </div>
+    <div class="draftchip"><span>Annex · Dec 24, 2026</span></div>
   </div>
+  <h1>GR86 Cup <em>Series Guide</em></h1>
+  <div class="hero-sub">Overtake Tuesdays · <em>Season 6</em></div>
+  <p class="hero-meta">This guide is the <b>series annex</b> for Overtake Tuesdays — format, calendar, and Tuesday specifics.
+ Everything else is governed by the one league-wide <b>CSiRL Sporting Code</b>:
+ <a href="https://csirl-racing.github.io/csirl-sporting-code/">csirl-racing.github.io/csirl-sporting-code</a>.
+ <b>Where this guide and the Code disagree, the Code governs.</b>
+ League Admins: Mike Fagone, Dave Sciarretta &amp; Ivan Duarte · Discord: discord.gg/d52ma2HQVB · iRacing League ID 11685.</p>
+  <div class="quick">
+    <a href="#sec-5" class="hot"><span>Season 6 calendar</span></a>
+    <a href="#sec-3"><span>Race-night format</span></a>
+    <a href="#sec-4"><span>CSiRL Points System</span></a>
+    <a href="https://csirl-racing.github.io/csirl-sporting-code/"><span>The Sporting Code</span></a>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="toolbar-in">
+    <div class="searchwrap">
+      <label for="search">Search</label>
+      <input id="search" type="search" placeholder="Try “reverse grid”, “drop”, “Tsukuba”…" autocomplete="off">
+      <span id="searchCount"></span>
+    </div>
+    <button class="tbtn" id="expandAll" type="button">Expand all</button>
+    <button class="tbtn" id="collapseAll" type="button">Collapse all</button>
+  </div>
+</div>
+
+<div class="layout">
+  <nav class="toc" aria-label="Table of contents">
+    <h2>Contents</h2>
+    <ol id="tocList">
+      <li><a href="#sec-1"><span class="n">1</span>The series at a glance</a></li>
+      <li><a href="#sec-2"><span class="n">2</span>One league. One series. One points system.</a></li>
+      <li><a href="#sec-3"><span class="n">3</span>Race-night format</a></li>
+      <li><a href="#sec-4"><span class="n">4</span>CSiRL Points System</a></li>
+      <li><a href="#sec-5"><span class="n">5</span>Season 6 calendar</a></li>
+      <li><a href="#sec-6"><span class="n">★</span>One League. One Code.</a></li>
+    </ol>
+    <p class="toc-note">Race night? Section 3 is the format, Section 5 the calendar. Chasing points? Section 4 is the whole system. Rules questions live in the Sporting Code.</p>
+  </nav>
+
+  <main id="main">
+    <div class="noresult" id="noResult">Nothing in this guide matches that search. Clear the search to see the full guide.</div>
+
+    <article class="code" id="sec-1">
+      <button class="art-head" type="button" aria-expanded="true">
+        <span class="art-num">1</span><span class="art-title">The series at a glance</span><span class="art-chev">▾</span>
+      </button>
+      <div class="art-body">
+
+        <p>One league. One night. Tuesdays for the pure drivers - fixed setups, identical cars, and the CSiRL Points System. Same car, same setup: the driver decides it.</p>
+        <img class="heroimg" src="assets/gr86-art-1.webp" alt="Illustration of a red Toyota GR86 Cup car on a road course at sunset">
+        <div class="grid2">
+          <div class="box"><span class="tag">Tuesdays</span><h3>Overtake Tuesdays - GR86 Cup, Season 6</h3><p>Season 6 runs Dec 1, 2026 - Feb 2, 2027. Lobby 7:00 PM ET, qualifying 8:00 PM ET. Fixed setups, identical car for everyone. 60 min practice, 10 min qualifying, 2 x 20 min heats with a 5 min break between, reverse-grid Heat 2.</p></div>
+          <div class="box"><span class="tag">How to join</span><h3>Both steps are required</h3><p>1. Join the Discord: discord.gg/d52ma2HQVB - Discord is mandatory; no Discord, no grid. 2. Join the league in iRacing - League ID 11685. You must complete both steps to race.</p></div>
+        </div>
+        <p class="small">Effective October 4, 2026, revised November 18, 2026 &nbsp;|&nbsp; League Admins: Mike Fagone, Dave Sciarretta &amp; Ivan Duarte &nbsp;|&nbsp; Join via Discord: discord.gg/d52ma2HQVB &nbsp;|&nbsp; iRacing League ID: 11685 &nbsp;|&nbsp; This guide is the series annex. If anything conflicts with an older post, this guide wins — and where this guide and the Sporting Code disagree, the Code governs.</p>
+
+      </div>
+    </article>
+
+    <article class="code" id="sec-2">
+      <button class="art-head" type="button" aria-expanded="true">
+        <span class="art-num">2</span><span class="art-title">One league. One series. One points system.</span><span class="art-chev">▾</span>
+      </button>
+      <div class="art-body">
+
+        <p>CSiRL runs one weekly iRacing series out of a single Discord: Overtake Tuesdays, the GR86 Cup. Entry is Discord-first: join the server, grab the Racer role, and you are on the roster. To race you must do both - join the Discord (discord.gg/d52ma2HQVB) and join the league in iRacing (League ID 11685).</p>
+        <div class="grid2">
+          <div class="box red"><h3>Overtake Tuesdays - GR86 Cup</h3><p><b>The pure driver series.</b> Everyone races the identical GR86 Cup car on the same fixed setup, just like the real-world Toyota GR Cup. No setup arms race, no tuner advantage - the championship is won on racecraft, consistency, and clean overtakes. Lobby 7:00 PM ET, qualifying 8:00 PM ET.</p></div>
+          <div class="box"><h3>How to Join - both steps required</h3><p><b>Step 1 - Discord (mandatory).</b> Join the server at discord.gg/d52ma2HQVB and grab the Racer role. No Discord, no grid slot.<br><b>Step 2 - iRacing league.</b> Join the league in iRacing - League ID <b>11685</b>. Both steps are required to race.</p></div>
+        </div>
+
+      </div>
+    </article>
+
+    <article class="code" id="sec-3">
+      <button class="art-head" type="button" aria-expanded="true">
+        <span class="art-num">3</span><span class="art-title">Race-night format</span><span class="art-chev">▾</span>
+      </button>
+      <div class="art-body">
+
+<div class="tblwrap"><table><tr><th>Session</th><th>Length</th><th>Notes</th></tr>
+<tr><td>Practice</td><td>60 min</td><td>Open practice, all drivers. Lobby opens 7:00 PM ET, qualifying 8:00 PM ET sharp</td></tr>
+<tr><td>Qualifying</td><td>10 min</td><td>Open qualifying; sets the Heat 1 grid and the pole bonus</td></tr>
+<tr><td>Heat 1</td><td>20 min</td><td>Grid set by qualifying</td></tr>
+<tr><td>Break</td><td>5 min</td><td>Between heats</td></tr>
+<tr><td>Heat 2</td><td>20 min</td><td>Full-field reverse grid from the Heat 1 finishing order</td></tr></table></div>
+        <p><b>Incident limits:</b> at 18x iRacing automatically applies a drive-through penalty, and at 30x an automatic disqualification — per heat. See Sporting Code Article 7.</p>
+
+      </div>
+    </article>
+
+    <article class="code" id="sec-4">
+      <button class="art-head" type="button" aria-expanded="true">
+        <span class="art-num">4</span><span class="art-title">CSiRL Points System</span><span class="art-chev">▾</span>
+      </button>
+      <div class="art-body">
+
+        <p>However many drivers show up is the maximum points available that night. Per heat, the winner scores <b>N</b> points (N = drivers entered that night), second scores N-1, and so on down to 1 point for the last classified driver. Ten drivers means the heat pays 10-9-8-7-6-5-4-3-2-1; sixteen drivers pays 16 down to 1. Bonus points sit on top and are never capped by turnout.</p>
+<div class="tblwrap"><table><tr><th>Bonus</th><th>Value</th><th>How it is earned</th></tr>
+<tr><td>Pole position</td><td>+2</td><td>Fastest qualifier</td></tr>
+<tr><td>Fast Lap Bonus</td><td>+1 per heat</td><td>Fastest lap of the heat</td></tr>
+<tr><td>Clean Race Bonus (CRB)</td><td>+2 per night</td><td>0 incidents (0x) across both heats that night — both heats must be completed; a disconnect or a missed heat earns no bonus</td></tr>
+<tr><td>Heat sweep</td><td>+3</td><td>Win both heats on the night</td></tr>
+<tr><td>Heat 2 Hard Charger</td><td>+2</td><td>Most positions gained in the reverse-grid heat</td></tr></table></div>
+        <p><b>Championship:</b> each driver drops their worst round. Tuesdays runs the base system pure - no extras, by design.</p>
+
+      </div>
+    </article>
+
+    <article class="code" id="sec-5">
+      <button class="art-head" type="button" aria-expanded="true">
+        <span class="art-num">5</span><span class="art-title">Season 6 calendar</span><span class="art-chev">▾</span>
+      </button>
+      <div class="art-body">
+
+        <h3>Season 6 - GR86 Cup: the pure driver series (Dec 1, 2026 - Feb 2, 2027)</h3>
+        <p>Fixed setups are the identity of this series. Every driver runs the identical GR86 Cup car on the same fixed setup, so the only variable is the driver. Season 6 runs Tuesday nights from Dec 1, 2026 to the Feb 2, 2027 finale, with Dec 22 and Dec 29 off for the Christmas and New Year's weeks. Seven of eight rounds are on included-with-membership content - only Road Atlanta is paid.</p>
+        <img class="artimg" src="assets/gr86-art-2.webp" alt="Illustration of a pack of Toyota GR86 Cup cars racing nose-to-tail at dusk">
+<div class="tblwrap"><table><tr><th>Rd</th><th>Date</th><th>Track</th><th>Config</th><th>Cost</th><th>Notes</th></tr>
+<tr><td>1</td><td>Tue Dec 1</td><td>Lime Rock Park</td><td>Full</td><td><span class="tag green">Included</span></td><td>Classic GR86 opener; short lap, pack racing</td></tr>
+<tr><td>2</td><td>Tue Dec 8</td><td>Summit Point Raceway</td><td>Full</td><td><span class="tag green">Included</span></td><td>Fast and flowing</td></tr>
+<tr><td>3</td><td>Tue Dec 15</td><td>Okayama International</td><td>Full Course</td><td><span class="tag green">Included</span></td><td>Technical; official GR86 Cup staple</td></tr>
+<tr class="off"><td>-</td><td>Tue Dec 22</td><td colspan="4">Off - Christmas week, no race</td></tr>
+<tr class="off"><td>-</td><td>Tue Dec 29</td><td colspan="4">Off - New Year's week, no race</td></tr>
+<tr><td>4</td><td>Tue Jan 5</td><td>Tsukuba Circuit</td><td>2000 Full</td><td><span class="tag green">Included</span></td><td>Tight battles; official GR86 Cup staple</td></tr>
+<tr><td>5</td><td>Tue Jan 12</td><td>Oulton Park</td><td>International</td><td><span class="tag green">Included</span></td><td>Elevation changes; British flavor</td></tr>
+<tr><td>6</td><td>Tue Jan 19</td><td>Charlotte Motor Speedway</td><td>Roval</td><td><span class="tag green">Included</span></td><td>Infield plus banking; wildcard round</td></tr>
+<tr><td>7</td><td>Tue Jan 26</td><td>VIRginia International Raceway</td><td>Full</td><td><span class="tag green">Included</span></td><td>Marquee round; real-world GR Cup venue</td></tr>
+<tr><td>8</td><td>Tue Feb 2</td><td>Michelin Raceway Road Atlanta</td><td>Full</td><td><span class="tag">Paid</span></td><td>Finale; real-world GR Cup season-finale venue</td></tr></table></div>
+        <h3>What to know before your first Tuesday</h3>
+        <ul>
+        <li><b>Car:</b> Toyota GR86 (included with membership). Fixed setup - do not bring a setup, bring your racecraft.</li>
+        <li><b>Lobby:</b> 7:00 PM ET, qualifying 8:00 PM ET. Be in Discord voice before qualifying; race control calls the night from there.</li>
+        <li><b>Points:</b> CSiRL Points System. No series extras - the points on Tuesdays are pure.</li>
+        <li><b>How to join:</b> Join the Discord (discord.gg/d52ma2HQVB) and join the league in iRacing - League ID 11685. Both steps are required.</li>
+        <li><b>Alternates on standby:</b> Watkins Glen, Sebring, Oran Park (included), Canadian Tire Motorsport Park.</li>
+        </ul>
+
+      </div>
+    </article>
+
+    <article class="code" id="sec-6">
+      <button class="art-head" type="button" aria-expanded="true">
+        <span class="art-num">★</span><span class="art-title">One League. One Code.</span><span class="art-chev">▾</span>
+      </button>
+      <div class="art-body">
+
+        <p>This guide is the <b>series annex</b> — format, calendar, and Tuesday specifics. Everything else — conduct, stewarding, penalty points, protests, eligibility — is governed by the one league-wide <b>CSiRL Sporting Code</b>. Where this guide and the Code disagree, <b>the Code governs</b>.</p>
+        <div class="rule"><span class="rt">Read the Code</span>
+        <p><a href="https://csirl-racing.github.io/csirl-sporting-code/"><b>csirl-racing.github.io/csirl-sporting-code</b></a></p>
+        <p>It is searchable, with a penalty lookup and a points calculator, and it lives permanently in the locked <b>#sporting-code</b> channel in Discord.</p></div>
+        <h3>The short version</h3>
+        <ul>
+        <li><b>Penalty points are live:</b> Warning 1 · Minor 3 · Major 6 · Severe 12. At 8 points: probation. 12: one-round suspension. 16: removal review. Clean streaks wipe points; self-reporting earns a discount.</li>
+        <li><b>Showing up always counts:</b> you score for racing — even a 30x DQ keeps the 1-point turnout floor. Everything beyond it is earned by racing clean.</li>
+        <li><b>Protests:</b> ticket + replay clip within 24 hours of lobby close. Stewards aim to rule within 48. No clip, no case.</li>
+        <li><b>Incident limits:</b> 18x drive-through, 30x DQ, per heat (Code Article 7).</li>
+        <li><b>Weather:</b> realistic weather (iRacing realistic mode) for all rounds — every CSiRL series, every session.</li>
+        </ul>
+        <p><img class="qrimg" src="assets/qr-sporting-code.png" alt="Sporting Code QR"></p>
+        <p class="small">Scan to open the CSiRL Sporting Code. Effective December 24, 2026 (v1.0). Admins: Mike Fagone, Dave Sciarretta &amp; Ivan Duarte. Discord: discord.gg/d52ma2HQVB · iRacing League ID 11685.</p>
+
+      </div>
+    </article>
+
+  </main>
+</div>
+
+<footer>
+  <div class="fbig">Same car. Same setup. <em>The driver decides it.</em></div>
+  <p>CSiRL GR86 Series Guide — Annex Edition, Dec 24, 2026 · Championship Sportscar iRacing League ·
+  League Admins: Mike Fagone, Dave Sciarretta &amp; Ivan Duarte · Discord: discord.gg/d52ma2HQVB · iRacing League ID 11685.</p>
+  <p>This guide is an annex to the <a href="https://csirl-racing.github.io/csirl-sporting-code/">CSiRL Sporting Code</a>. Where this guide and the Code disagree, the Code governs.</p>
+</footer>
+
+<script>
+/* ============ Collapsible sections ============ */
+document.querySelectorAll("article.code .art-head").forEach(function(head){
+  head.addEventListener("click",function(){
+    var art=head.parentElement, closed=art.classList.toggle("closed");
+    head.setAttribute("aria-expanded", String(!closed));
+  });
+});
+document.getElementById("expandAll").addEventListener("click",function(){
+  document.querySelectorAll("article.code").forEach(function(a){a.classList.remove("closed");});
+});
+document.getElementById("collapseAll").addEventListener("click",function(){
+  document.querySelectorAll("article.code").forEach(function(a){a.classList.add("closed");});
+});
+
+/* ============ Live search: filter + highlight ============ */
+(function(){
+  var input=document.getElementById("search"), count=document.getElementById("searchCount"),
+      noResult=document.getElementById("noResult"),
+      articles=Array.prototype.slice.call(document.querySelectorAll("article.code")),
+      tocLinks={};
+  document.querySelectorAll("#tocList a").forEach(function(a){ tocLinks[a.getAttribute("href").slice(1)]=a; });
+  articles.forEach(function(a){ a.querySelector(".art-body").dataset.orig=a.querySelector(".art-body").innerHTML; });
+
+  function highlight(el,q){
+    var walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null), nodes=[];
+    while(walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function(node){
+      var text=node.nodeValue, lower=text.toLowerCase(), idx=lower.indexOf(q);
+      if(idx===-1) return;
+      var frag=document.createDocumentFragment(), rest=text;
+      while(idx!==-1){
+        frag.appendChild(document.createTextNode(rest.slice(0,idx)));
+        var m=document.createElement("mark");
+        m.textContent=rest.slice(idx,idx+q.length);
+        frag.appendChild(m);
+        rest=rest.slice(idx+q.length);
+        idx=rest.toLowerCase().indexOf(q);
+      }
+      frag.appendChild(document.createTextNode(rest));
+      node.parentNode.replaceChild(frag,node);
+    });
+  }
+  function run(){
+    var q=input.value.trim().toLowerCase(), shown=0;
+    articles.forEach(function(a){
+      var body=a.querySelector(".art-body");
+      body.innerHTML=body.dataset.orig;
+      if(!q){ a.style.display=""; shown++; if(tocLinks[a.id])tocLinks[a.id].classList.remove("dim"); return; }
+      var hit=a.textContent.toLowerCase().indexOf(q)!==-1;
+      a.style.display=hit?"":"none";
+      if(tocLinks[a.id])tocLinks[a.id].classList.toggle("dim",!hit);
+      if(hit){ shown++; a.classList.remove("closed"); highlight(body,q); }
+    });
+    noResult.style.display=(q&&shown===0)?"block":"none";
+    count.textContent=q? shown+" section"+(shown===1?"":"s")+" match" : "";
+  }
+  input.addEventListener("input",run);
+})();
+
+/* ============ Scrollspy ============ */
+(function(){
+  var links={};
+  document.querySelectorAll("#tocList a").forEach(function(a){ links[a.getAttribute("href").slice(1)]=a; });
+  var targets=Object.keys(links).map(function(id){return document.getElementById(id);}).filter(Boolean);
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        Object.keys(links).forEach(function(k){links[k].classList.remove("active");});
+        if(links[e.target.id]) links[e.target.id].classList.add("active");
+      }
+    });
+  },{rootMargin:"-20% 0px -70% 0px"});
+  targets.forEach(function(t){obs.observe(t);});
+})();
+</script>
 </body>
 </html>
